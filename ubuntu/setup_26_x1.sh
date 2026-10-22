@@ -21,9 +21,10 @@ echo
 ask "Firmware is current, continue?" || exit 0
 
 ask "Run base install (build tools, python, docker)?" && ./apt_install_26_base.sh
-ask "Run desktop apps (Chrome, VS Code, Slack, Zoom)?"  && ./apt_install_26_apps.sh
+ask "Run desktop apps (Chrome, VS Code, Slack)?"        && ./apt_install_26_apps.sh
 ask "Run LaTeX toolchain (large, ~3 GB)?"               && ./apt_install_26_latex.sh
 ask "Run X1 Carbon power setup (TLP, charge thresholds)?" && ./x1carbon_power.sh
+ask "Apply GNOME tweaks (dock at bottom, no lock on blank)?" && ./gnome_tweaks_26.sh
 
 echo
 echo "#########################################################"

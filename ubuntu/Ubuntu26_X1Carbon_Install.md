@@ -8,7 +8,7 @@ Release note: 26.04 LTS is "Resolute Raccoon", GNOME 50, kernel 7.0, systemd 259
 
 1. Install Ubuntu 26.04 LTS from USB
 2. Firmware update — do this before anything else
-3. `sudo apt install git`, make an ssh key, upload to GitHub
+3. `sudo apt install git gh`, then `gh auth login` (GitHub.com → SSH → generate a new key → browser), which makes the ssh key, uploads it and logs the CLI in. The base script later swaps this archive `gh` for GitHub's repo build.
 4. Clone this repo
 5. `./setup_26_x1.sh` and answer the prompts, or run the pieces by hand
 6. Power setup and verification
@@ -47,9 +47,10 @@ Expect a reboot, possibly two. Do this before judging anything about battery beh
 | Script | What it does |
 |---|---|
 | `apt_install_26_base.sh` | base system, build tools, python, docker, serial |
-| `apt_install_26_apps.sh` | Chrome, VS Code, Slack, Zoom, Sublime, desktop apps |
+| `apt_install_26_apps.sh` | Chrome, VS Code, Slack, desktop apps |
 | `apt_install_26_latex.sh` | texlive, latexmk, biber, jabref, tikzit |
 | `x1carbon_power.sh` | TLP, charge thresholds, powertop |
+| `gnome_tweaks_26.sh` | dock at the bottom, no password lock after screen blank |
 | `x1carbon_check.sh` | verification — battery health, suspend, wifi, firmware |
 | `setup_26_x1.sh` | runs the above in order |
 
@@ -61,7 +62,7 @@ Everything is idempotent enough to re-run.
 
 - Clipboard from scripts: `wl-copy` and `wl-paste` from `wl-clipboard`, not `xclip`. Both get installed; `xclip` still works for XWayland apps.
 - Screen sharing in Slack, Zoom and Chrome goes through the xdg-desktop-portal. If a share dialog comes up empty, `xdg-desktop-portal-gnome` is the package to check.
-- Screenshot tools: GNOME's built-in capture works. `flameshot` needs a Wayland workaround; `ksnip` is the easier alternative and is in the apps script.
+- Screenshot tools: GNOME's built-in capture works. `flameshot` needs a Wayland workaround, so neither it nor `ksnip` is installed.
 - Anything that used `xdotool` or `wmctrl` will not work. Nothing here does.
 
 ## 6. Power and verification
