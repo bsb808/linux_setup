@@ -25,6 +25,8 @@ ask "Run desktop apps (Chrome, VS Code, Slack)?"        && ./apt_install_26_apps
 ask "Run LaTeX toolchain (large, ~3 GB)?"               && ./apt_install_26_latex.sh
 ask "Run X1 Carbon power setup (TLP, charge thresholds)?" && ./x1carbon_power.sh
 ask "Apply GNOME tweaks (dock at bottom, no lock on blank)?" && ./gnome_tweaks_26.sh
+ask "Terminal: Ghostty, tmux, fzf, stow?"               && sudo ./apt_install_terminal.sh
+ask "Stow dotfiles into \$HOME?"                        && ../dotfiles/stow.sh
 
 echo
 echo "#########################################################"

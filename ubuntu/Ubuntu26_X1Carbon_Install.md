@@ -12,7 +12,7 @@ Release note: 26.04 LTS is "Resolute Raccoon", GNOME 50, kernel 7.0, systemd 259
 4. Clone this repo
 5. `./setup_26_x1.sh` and answer the prompts, or run the pieces by hand
 6. Power setup and verification
-7. Restore dotfiles and sign into accounts
+7. Restore dotfiles with `../dotfiles/stow.sh` (the setup script offers it) and sign into accounts
 
 ## 1. BIOS, before installing
 
@@ -51,6 +51,8 @@ Expect a reboot, possibly two. Do this before judging anything about battery beh
 | `apt_install_26_latex.sh` | texlive, latexmk, biber, jabref, tikzit |
 | `x1carbon_power.sh` | TLP, charge thresholds, powertop |
 | `gnome_tweaks_26.sh` | dock at the bottom, no password lock after screen blank |
+| `apt_install_terminal.sh` | Ghostty (snap, set as default terminal), tmux, fzf, stow; run with sudo |
+| `../dotfiles/stow.sh` | symlinks the Ghostty, tmux, bash and xdg-terminals configs into `$HOME` |
 | `x1carbon_check.sh` | verification — battery health, suspend, wifi, firmware |
 | `setup_26_x1.sh` | runs the above in order |
 
