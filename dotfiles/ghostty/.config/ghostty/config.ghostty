@@ -15,6 +15,8 @@ font-size = 11
 # Follows the GNOME light/dark setting. Browse: `ghostty +list-themes`.
 # Others: Gruvbox Dark, Dracula, Catppuccin Frappe/Macchiato, Rose Pine.
 #theme = light:Catppuccin Latte,dark:Catppuccin Mocha
+# Lighten text that is too close to its background (e.g. black-on-dark in TUIs). 1 = off.
+minimum-contrast = 3
 
 # --- Keys ---
 # Split navigation on Alt+arrows: GNOME owns Ctrl+Alt+arrows for workspaces.
