@@ -27,6 +27,14 @@ for pkg in "$@"; do
             echo "backed up $target -> $BACKUP/${f#./}"
         fi
     done
+    if [ "$pkg" = claude ]; then
+        # ~/.claude holds credentials and history, so it must stay a real
+        # directory: only themes/ inside it may become a link into the repo.
+        mkdir -p "$HOME/.claude"
+        # An empty themes/ is removed so stow links the whole directory and
+        # themes made in /theme land in the repo.
+        rmdir "$HOME/.claude/themes" 2>/dev/null || true
+    fi
     stow --restow --target="$HOME" "$pkg"
     echo "stowed $pkg"
 done

@@ -8,7 +8,7 @@ Setup scripts and notes for Linux installs, ROS and LCM.
 |---|---|
 | `ubuntu/` | Ubuntu install scripts, newest release first; `ubuntu/older/` holds 14.04 through 20.04 |
 | `generic/` | bash additions, emacs, terminator configs, project switcher |
-| `dotfiles/` | stow packages symlinked into `$HOME`: Ghostty, tmux, bash snippets, default terminal (xdg-terminals) |
+| `dotfiles/` | stow packages symlinked into `$HOME`: Ghostty, tmux, bash snippets, default terminal (xdg-terminals), Claude Code themes |
 | `backup/` | rsync backup scripts for the workstation, NAS and external drives |
 | `macos/` | bash and python setup notes for macOS |
 | `mrc/`, `robotx_setup/`, `ros/` | project-specific fleet and ROS scripts |
@@ -52,6 +52,8 @@ and `stow.sh` adds one marked block to `~/.bashrc` that sources
 `~/.bashrc.d/*.sh`, once. `editor.sh` there sets `VISUAL`/`EDITOR` to
 `code --wait` (`nano` without a display), so Claude Code's external editor
 doesn't garble its screen.
+
+The `claude` package holds Claude Code's custom terminal themes. `dotfiles/stow.sh claude` links `~/.claude/themes` to `dotfiles/claude/.claude/themes/`, so a theme made or edited in `/theme` is written straight into this repo: commit it here, then `git pull` on the other machines. `stow.sh` keeps `~/.claude` itself a real directory, since Claude Code stores credentials and history there. Which theme is active stays machine-local; pick it with `/theme`. If a machine already has themes of its own, `stow.sh` links file by file instead, and a new theme has to be moved into the package by hand.
 
 To leave a laptop running with the lid closed while plugged in (on battery it
 still suspends), run `ubuntu/lid_awake_on_ac.sh` as your user; it uses sudo
