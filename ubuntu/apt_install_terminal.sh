@@ -7,10 +7,14 @@ apt -y update
 
 apt install -y \
     fzf \
+    libnotify-bin \
+    pulseaudio-utils \
     stow \
     tmux \
     wl-clipboard \
     xclip
+
+# libnotify-bin (notify-send) and pulseaudio-utils (paplay) back the Claude Code /notifications hooks. paplay is a client only and works on PipeWire systems too; newer Ubuntu leaves it out by default.
 
 # Ghostty terminal (snap by Ken VanDine; classic confinement)
 snap install ghostty --classic

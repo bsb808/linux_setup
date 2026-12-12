@@ -37,7 +37,7 @@ cd ~/WorkingCopies/linux_setup/ubuntu
 Ghostty, tmux and their config, kept in step across machines with GNU stow.
 
 ```bash
-sudo ubuntu/apt_install_terminal.sh   # tmux, xclip, fzf, stow, Ghostty snap
+sudo ubuntu/apt_install_terminal.sh   # tmux, xclip, fzf, stow, notify-send, paplay, Ghostty snap
 dotfiles/stow.sh                      # symlink dotfiles/* into $HOME
 ```
 

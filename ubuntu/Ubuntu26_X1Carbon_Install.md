@@ -51,7 +51,7 @@ Expect a reboot, possibly two. Do this before judging anything about battery beh
 | `apt_install_26_latex.sh` | texlive, latexmk, biber, jabref, tikzit |
 | `x1carbon_power.sh` | TLP, charge thresholds, powertop |
 | `gnome_tweaks_26.sh` | dock at the bottom, no password lock after screen blank |
-| `apt_install_terminal.sh` | Ghostty (snap, set as default terminal), tmux, fzf, stow; run with sudo |
+| `apt_install_terminal.sh` | Ghostty (snap, set as default terminal), tmux, fzf, stow, notify-send, paplay; run with sudo |
 | `../dotfiles/stow.sh` | symlinks the Ghostty, tmux, bash and xdg-terminals configs into `$HOME` |
 | `x1carbon_check.sh` | verification — battery health, suspend, wifi, firmware |
 | `setup_26_x1.sh` | runs the above in order |
