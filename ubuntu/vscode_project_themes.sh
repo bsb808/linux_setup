@@ -10,7 +10,7 @@ set -e
 # project folder | VS Code theme | Ghostty theme of the alias (for reference only)
 PROJECTS=(
     "$HOME/WorkingCopies/me2801|Solarized Light|Monokai Pro Light Sun"
-    "$HOME/maritime_ws|Tomorrow Night Blue|Ocean"
+    "$HOME/maritime_ws|Abyss|Ocean"
 )
 
 for entry in "${PROJECTS[@]}"; do
