@@ -14,14 +14,11 @@ apt_try \
     gimp \
     gparted \
     inkscape \
-    keepassx \
-    ksnip \
     libreoffice \
     okular \
     pstoedit \
     shotwell \
     simple-scan \
-    thunderbird \
     vlc \
     xournalpp
 
@@ -33,8 +30,8 @@ echo "=== GNOME customisation ==="
 apt_try gnome-tweaks gnome-shell-extensions gnome-shell-extension-manager
 apt_try gnome-browser-connector || apt_try chrome-gnome-shell
 
-echo "=== Terminal ==="
-apt_try terminator emacs
+#echo "=== Terminal ==="
+#apt_try terminator emacs
 
 echo "=== Google Chrome ==="
 if ! command -v google-chrome >/dev/null 2>&1; then
@@ -53,25 +50,6 @@ if ! command -v code >/dev/null 2>&1; then
         | sudo tee /etc/apt/sources.list.d/vscode.list > /dev/null
     sudo apt-get update
     apt_try code
-fi
-
-echo "=== Sublime Text ==="
-if ! command -v subl >/dev/null 2>&1; then
-    wget -qO - https://download.sublimetext.com/sublimehq-pub.gpg \
-        | gpg --dearmor | sudo tee /usr/share/keyrings/sublimehq-archive-keyring.gpg > /dev/null
-    echo "deb [signed-by=/usr/share/keyrings/sublimehq-archive-keyring.gpg] https://download.sublimetext.com/ apt/stable/" \
-        | sudo tee /etc/apt/sources.list.d/sublime-text.list > /dev/null
-    sudo apt-get update
-    apt_try sublime-text
-fi
-
-echo "=== Zoom ==="
-if ! command -v zoom >/dev/null 2>&1; then
-    # zoom.us/client/latest/ is a stable redirect to the current build (verified 2026-09-24).
-    TMPDEB=$(mktemp /tmp/zoom-XXXX.deb)
-    wget -q -O "$TMPDEB" https://zoom.us/client/latest/zoom_amd64.deb
-    sudo apt-get install -y "$TMPDEB" || sudo apt-get -f install -y
-    rm -f "$TMPDEB"
 fi
 
 echo "=== Slack ==="

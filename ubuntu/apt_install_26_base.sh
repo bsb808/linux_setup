@@ -45,7 +45,22 @@ echo "=== Clipboard: Wayland first, xclip for XWayland apps ==="
 apt_try wl-clipboard xclip
 
 echo "=== Git tooling ==="
-apt_try git git-lfs gh git-filter-repo
+apt_try git git-lfs git-filter-repo
+
+echo "=== GitHub CLI ==="
+# The archive's gh is frozen at release (2.46 in 26.04) and gh moves fast, so use
+# GitHub's own repo. Keyed on the list file, not on gh, so it also replaces an
+# archive gh installed earlier (apt picks the higher version).
+if [ ! -f /etc/apt/sources.list.d/github-cli.list ]; then
+    sudo install -m 0755 -d /etc/apt/keyrings
+    sudo curl -fsSL https://cli.github.com/packages/githubcli-archive-keyring.gpg \
+        -o /etc/apt/keyrings/githubcli-archive-keyring.gpg
+    sudo chmod a+r /etc/apt/keyrings/githubcli-archive-keyring.gpg
+    echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/githubcli-archive-keyring.gpg] https://cli.github.com/packages stable main" \
+        | sudo tee /etc/apt/sources.list.d/github-cli.list > /dev/null
+    sudo apt-get update
+fi
+apt_try gh
 
 echo "=== Python ==="
 apt_try \
@@ -63,7 +78,7 @@ echo "=== Serial and embedded ==="
 apt_try gtkterm minicom picocom
 
 echo "=== Archives and filesystems ==="
-apt_try p7zip-full p7zip-rar unrar rar sharutils unace exfatprogs
+apt_try p7zip-full unrar rar sharutils unace exfatprogs
 
 echo "=== Docker ==="
 if ! command -v docker >/dev/null 2>&1; then

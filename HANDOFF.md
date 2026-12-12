@@ -16,6 +16,8 @@ time, with the user trying each exercise.
   - `font-family = Noto Sans Mono`, `font-size = 11`.
   - Theme line commented out (Ghostty default colors).
   - Alt+arrows move between splits.
+  - `shell-integration-features = ssh-terminfo,ssh-env`, so remote hosts get the `xterm-ghostty` terminfo on first ssh.
+- Ghostty is the default terminal: `apt_install_terminal.sh` sets `x-terminal-emulator`, and the `xdg-terminals` stow package points GNOME's Ctrl+Alt+T (via `xdg-terminal-exec`) at it, falling back to Ptyxis.
 - Tour: `ubuntu/ghostty_tour.md`, five stops with key tables and exercises.
   Keys come from `ghostty +list-keybinds --default`.
 - Stop 1 (windows, tabs, splits) is done. Covered: opening the config
@@ -33,9 +35,5 @@ time, with the user trying each exercise.
 
 ## Open choices for the user
 
-- Add `shell-integration-features = ssh-terminfo,ssh-env` so remote hosts
-  get the `xterm-ghostty` terminfo on first ssh.
-- Make Ghostty the default terminal; `x-terminal-emulator` points to
-  Terminator.
 - Unbind Ghostty's Ctrl+Alt+arrow split keys, which GNOME takes first.
 - Re-enable the theme, or pick another with `ghostty +list-themes`.

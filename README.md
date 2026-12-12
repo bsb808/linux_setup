@@ -8,7 +8,7 @@ Setup scripts and notes for Linux installs, ROS and LCM.
 |---|---|
 | `ubuntu/` | Ubuntu install scripts, newest release first; `ubuntu/older/` holds 14.04 through 20.04 |
 | `generic/` | bash additions, emacs, terminator configs, project switcher |
-| `dotfiles/` | stow packages symlinked into `$HOME`: Ghostty, tmux, bash snippets, Claude Code themes |
+| `dotfiles/` | stow packages symlinked into `$HOME`: Ghostty, tmux, bash snippets, default terminal (xdg-terminals), Claude Code themes |
 | `backup/` | rsync backup scripts for the workstation, NAS and external drives |
 | `macos/` | bash and python setup notes for macOS |
 | `mrc/`, `robotx_setup/`, `ros/` | project-specific fleet and ROS scripts |
@@ -37,7 +37,7 @@ cd ~/WorkingCopies/linux_setup/ubuntu
 Ghostty, tmux and their config, kept in step across machines with GNU stow.
 
 ```bash
-sudo ubuntu/apt_install_terminal.sh   # tmux, xclip, fzf, stow, Ghostty snap
+sudo ubuntu/apt_install_terminal.sh   # tmux, xclip, fzf, stow, notify-send, paplay, Ghostty snap
 dotfiles/stow.sh                      # symlink dotfiles/* into $HOME
 ```
 
