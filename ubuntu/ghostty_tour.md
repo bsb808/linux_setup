@@ -1,6 +1,6 @@
 # Ghostty tour
 
-A hands-on walk through Ghostty 1.3 on this machine. Keys are the defaults
+A hands-on walk through Ghostty 1.4 on this machine. Keys are the defaults
 from `ghostty +list-keybinds --default`, plus the Alt+arrow split bindings and
 the Ctrl+Shift+W close-split rebind in our config.
 
@@ -38,7 +38,7 @@ Ctrl+PgDn/PgUp and Ctrl+Shift+→/← also switch tabs.
 | Do this | Keys |
 |---|---|
 | Search scrollback / close search | `Ctrl+Shift+F` / `Esc` |
-| Jump to previous / next prompt | `Ctrl+Shift+PgUp` / `Ctrl+Shift+PgDn` |
+| Jump to previous / next prompt | `Ctrl+Shift+↑` / `Ctrl+Shift+↓` |
 | Copy / paste | `Ctrl+Shift+C` / `Ctrl+Shift+V` |
 | Paste the current selection | `Shift+Insert` or middle-click |
 | Select all | `Ctrl+Shift+A` |
@@ -51,7 +51,7 @@ Ctrl+PgDn/PgUp and Ctrl+Shift+→/← also switch tabs.
 - Ctrl+click opens URLs.
 
 Exercise: run `ls -la /usr/bin`, search for `python`, jump back to the prompt
-with Ctrl+Shift+PgUp, then press Ctrl+Shift+J and `less` the file it pastes.
+with Ctrl+Shift+↑, then press Ctrl+Shift+J and `less` the file it pastes.
 
 ## 3. Config, fonts, themes
 
@@ -79,14 +79,14 @@ the config, save, and reload.
 Ghostty injects shell integration into bash automatically
 (`shell-integration = detect`). It enables:
 
-- prompt marks, which make Ctrl+Shift+PgUp/PgDn work
+- prompt marks, which make Ctrl+Shift+↑/↓ work
 - cursor shape changes (bar at the prompt, block in programs)
 - window and tab titles from the running command and working directory
 - new tabs and splits opening in the current directory
 - clicking on the prompt line to move the cursor there
 
-Off by default: `ssh-terminfo` and `ssh-env`. Remote hosts don't know
-`xterm-ghostty`, so turn these on to copy the terminfo across on first ssh:
+Off by default, on in our config: `ssh-terminfo` and `ssh-env`. Remote hosts
+don't know `xterm-ghostty`, so these copy the terminfo across on first ssh:
 
 ```
 shell-integration-features = ssh-terminfo,ssh-env
@@ -117,6 +117,5 @@ events shown.
 
 ## Open choices
 
-- Make Ghostty the default terminal; `x-terminal-emulator` is still Terminator.
 - Unbind Ghostty's Ctrl+Alt+arrow split keys, which GNOME takes first:
   `keybind = ctrl+alt+arrow_left=unbind` (and the other three).

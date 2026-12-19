@@ -9,7 +9,7 @@ time, with the user trying each exercise.
 
 ## State
 
-- Ghostty 1.3.1, classic snap, installed by `ubuntu/apt_install_terminal.sh`.
+- Ghostty 1.4.0, classic snap, installed by `ubuntu/apt_install_terminal.sh`.
 - Config: `dotfiles/ghostty/.config/ghostty/config.ghostty`, stowed to
   `~/.config/ghostty/config.ghostty` by `dotfiles/stow.sh`. Validates with
   `ghostty +validate-config`.
@@ -30,8 +30,9 @@ time, with the user trying each exercise.
    `dotfiles/stow.sh`.
 2. Continue the tour at stop 2 (scrollback, search, copy). Present one stop,
    let the user try it, then move on.
-3. Stops 2-5 have not been tried yet. Fix the tour if a key or behavior
-   differs.
+3. Stops 2-5 have not been tried yet. The tour's keys were checked against
+   1.4.0 defaults (prompt jump moved to Ctrl+Shift+Up/Down). Fix the tour if a
+   key or behavior differs.
 
 ## Open choices for the user
 
